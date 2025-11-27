@@ -1,0 +1,17 @@
+Sub InsertMultiplePictures()
+Dim Pictures() As Variant
+Dim PictureFormat As String
+Dim PicRng As Range
+Dim PicShape As Shape
+On Error Resume Next
+Pictures = Application.GetOpenFilename(PictureFormat, MultiSelect:=True)
+PicColIndex = Application.ActiveCell.Column
+If IsArray(Pictures) Then
+    PicRowIndex = Application.ActiveCell.Row
+    For lLoop = LBound(Pictures) To UBound(Pictures)
+        Set PicRng = Cells(PicRowIndex, PicColIndex)
+        Set PicShape = ActiveSheet.Shapes.AddPicture(Pictures(lLoop), msoFalse, msoCTrue, PicRng.Left, PicRng.Top, PicRng.Width, PicRng.Height)
+        PicRowIndex = PicRowIndex + 1
+    Next
+End If
+End Sub
